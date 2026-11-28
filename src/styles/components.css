@@ -121,6 +121,10 @@
   display: block;
 }
 
+.form input[hidden] {
+  display: none !important;
+}
+
 .form input,
 .form textarea,
 .form select {
@@ -129,10 +133,14 @@
   font-size: 13px;
   margin-top: 6px;
   color: var(--text);
-  background: var(--surface);
+  background-color: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: 7px;
   padding: 9px 11px;
+}
+
+.form select {
+  padding-right: 30px;
 }
 
 .form textarea {
@@ -1914,7 +1922,7 @@ input[type="range"] {
 }
 
 .csv-preview-wrap {
-  max-height: 300px;
+  max-height: 245px;
   overflow: auto;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -1922,7 +1930,7 @@ input[type="range"] {
 }
 
 .csv-cat-select {
-  padding: 4px 6px;
+  padding: 4px 24px 4px 8px;
   font-size: 11px;
 }
 
