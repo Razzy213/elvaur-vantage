@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0e0e16">
+  <title>ELVAUR — VANTAGE</title>
+  <meta name="description" content="Local-first Personal Life OS with four adaptive modes, IndexedDB persistence, AES-256-GCM encrypted vault, interactive travel atlas, and BYOK AI Handler.">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+</head>
+<body data-mode="chamber">
+  <div class="mobile-head">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">E</div>
+      <div class="brand-copy">
+        <div class="brand-name">ELVAUR</div>
+        <div class="brand-sub">Vantage OS</div>
+      </div>
+    </div>
+    <div class="mobile-head-actions">
+      <button class="mobile-menu" id="mobilePalette" aria-label="Open command palette">⌕</button>
+      <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </div>
+
+  <div class="shell">
+    <aside class="rail">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">E</div>
+        <div class="brand-copy">
+          <div class="brand-name">ELVAUR</div>
+          <div class="brand-sub">Vantage OS</div>
+        </div>
+      </div>
+      <div class="nav-label">Command</div>
+      <nav class="nav" id="primaryNav" aria-label="Primary navigation"></nav>
+      <button class="agent-card" id="profileCardBtn" type="button" aria-label="Open profile and workspace settings">
+        <div class="agent-top">
+          <div class="agent-avatar" id="agentAvatar">V</div>
+          <div>
+            <div class="agent-name" id="agentName">Vesper</div>
+            <div class="agent-meta" id="rankText">Agent · Level 1</div>
+          </div>
+        </div>
+        <div class="xp-track"><i id="railXp" style="width:40%"></i></div>
+        <div class="xp-line">
+          <span id="xpText">120 XP</span>
+          <span id="nextRankText">300 XP</span>
+        </div>
+      </button>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="crumb" id="crumb">VANTAGE / CHAMBER</div>
+        <div class="mode-switcher" role="group" aria-label="Vantage mode">
+          <button class="mode-button active" data-mode="chamber">Chamber</button>
+          <button class="mode-button" data-mode="recovery">Recovery</button>
+          <button class="mode-button" data-mode="capital">Capital</button>
+          <button class="mode-button" data-mode="ghost">Ghost</button>
+        </div>
+        <div class="status-area">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="clock">Local-first ready</span>
+        </div>
+      </header>
+      <div id="views"></div>
+    </main>
+  </div>
+
+  <nav class="mobile-nav nav" id="mobileNav" aria-label="Mobile navigation"></nav>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerEyebrow" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="eyebrow" id="drawerEyebrow">COMMAND</div>
+      <button class="drawer-close" id="drawerClose" aria-label="Close">×</button>
+    </div>
+    <div id="drawerContent"></div>
+  </aside>
+
+  <div class="palette-backdrop" id="paletteBackdrop" hidden></div>
+  <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command Palette" hidden>
+    <div class="palette-head">
+      <span class="palette-icon" aria-hidden="true">⌕</span>
+      <input id="paletteInput" type="text" autocomplete="off" spellcheck="false" placeholder="Jump to any module, record, or run a command…">
+      <kbd>ESC</kbd>
+    </div>
+    <div class="palette-list" id="paletteList" role="listbox"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+      <span><kbd>↵</kbd> Execute</span>
+      <span><kbd>⌘K</kbd> Toggle</span>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

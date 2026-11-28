@@ -1,0 +1,265 @@
+.recovery-map {
+  padding: 20px 22px;
+}
+
+.map-toolbar {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  margin: 16px 0 14px;
+  flex-wrap: wrap;
+}
+
+.map-toolbar > label {
+  font-size: 10px;
+  color: var(--muted);
+  flex: 1;
+  min-width: 180px;
+  max-width: 260px;
+}
+
+.map-toolbar select {
+  display: block;
+  width: 100%;
+  font-size: 12px;
+  padding: 8px 11px;
+  margin-top: 6px;
+}
+
+.map-zoom {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.world-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  border-radius: 9px;
+  min-height: 240px;
+}
+
+.world-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  max-height: 460px;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.map-ocean {
+  fill: var(--bg-2);
+}
+
+.map-grid {
+  stroke: var(--line);
+  stroke-width: 0.6;
+  stroke-dasharray: 3 6;
+  fill: none;
+  pointer-events: none;
+}
+
+.world-country {
+  fill: var(--surface-3);
+  stroke: var(--muted);
+  stroke-width: 0.4;
+  vector-effect: non-scaling-stroke;
+  transition: fill 0.15s;
+}
+
+.world-country:hover {
+  fill: var(--accent);
+  stroke: var(--accent-2);
+  stroke-width: 0.8;
+}
+
+.world-country.country-visited {
+  fill: var(--accent);
+}
+
+.map-labels text {
+  fill: var(--muted);
+  font: 7px var(--sans);
+  letter-spacing: 2px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.trip-pin {
+  cursor: pointer;
+  outline: none;
+}
+
+.trip-pin > circle {
+  fill: var(--accent-2);
+  stroke: var(--bg);
+  stroke-width: 1;
+}
+
+.trip-pin > .pin-halo {
+  fill: var(--accent);
+  opacity: 0.3;
+  stroke: none;
+}
+
+.trip-pin.planned > circle:not(.pin-halo) {
+  fill: var(--bg-2);
+  stroke: var(--accent-2);
+  stroke-width: 1.5;
+}
+
+.trip-pin:focus > circle:not(.pin-halo) {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+.map-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  background: var(--bg-2);
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  pointer-events: none;
+}
+
+.map-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.map-bottom > a {
+  font-size: 9px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.map-legend {
+  display: flex;
+  gap: 18px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.map-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-legend i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--accent-2);
+  border-radius: 50%;
+}
+
+.legend-visited {
+  background: var(--accent-2);
+}
+
+.legend-planned {
+  background: var(--bg-2);
+}
+
+.travel-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.travel-lane > h2 {
+  font: 21px var(--display);
+  display: flex;
+  justify-content: space-between;
+  margin: 4px 0 13px;
+}
+
+.travel-lane > h2 small {
+  font: 11px var(--sans);
+  color: var(--muted);
+}
+
+.place-card {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 18px;
+  background: var(--surface);
+  margin-bottom: 12px;
+}
+
+.place-label {
+  font-size: 10px;
+  color: var(--accent-2);
+  letter-spacing: 0.05em;
+  margin-bottom: 14px;
+}
+
+.place-card h3 {
+  font: 21px var(--display);
+  margin: 0 0 10px;
+}
+
+.place-card p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.map-loading {
+  display: grid;
+  place-items: center;
+  min-height: 280px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 880px) {
+  .travel-tabs {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Printable invoice layout */
+@media print {
+  body > * {
+    display: none !important;
+  }
+  body > #drawer {
+    display: block !important;
+    position: static;
+    transform: none;
+    visibility: visible;
+    width: 100%;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+    background: #fff !important;
+    color: #111 !important;
+  }
+  #drawer .drawer-head,
+  #drawerContent > .print-hide {
+    display: none !important;
+  }
+  #invoicePrint {
+    display: block !important;
+    color: #111 !important;
+  }
+}

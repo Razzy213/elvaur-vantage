@@ -1,0 +1,21 @@
+{
+  "name": "elvaur-vantage",
+  "private": true,
+  "version": "4.0.0",
+  "description": "Local-first, zero-framework Personal Life OS with 4 adaptive modes, IndexedDB storage, Web Crypto AES-256-GCM vault, interactive Natural Earth travel atlas, and BYOK AI Handler.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11",
+    "vitest": "^3.0.4"
+  }
+}
