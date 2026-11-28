@@ -29,6 +29,7 @@ import {
   strip,
 } from './helpers';
 import { challengeDayText, renderBudgetBlock, renderFocusWidget } from './dashboard';
+import { renderSoundscapePanel } from './soundscapeWidget';
 import { renderRecoveryMapShell } from './worldMap';
 
 export const sectionUI = {
@@ -640,6 +641,7 @@ function renderLedger(mod: ModuleDef): string {
               .join('')}
           </select>
         </label>
+        ${btn('Import Bank CSV', 'import-bank-csv', '', true)}
         ${btn('Export CSV', 'export-csv')}
       </div>
       ${listTable(mod, filtered, ['Date', 'Description', 'Type', 'Category', 'Account', 'Amount'])}`,
@@ -1193,20 +1195,23 @@ export function renderSectionView(mod: ModuleDef): string {
         <p class="muted" style="margin-top:14px">Completing a focus block automatically logs a session, awards +60 XP, plays a subtle harmonic chime, and sends a browser notification if enabled.</p>
         <div class="button-row">${btn('Log session manually', 'add', 'data-id="sessions"')}</div>`
       )}
-    </div>`;
+    </div>${renderSoundscapePanel()}`;
   } else if (mod.kind === 'breathing') {
     body =
-      panel(
-        'Guided cadence',
-        `<div class="breath-area">
-          <div class="breath-orb" id="breathOrb"><span id="breathLabel">Ready</span></div>
-          <p class="muted">4-second inhale · 4-second exhale. Pause whenever comfortable.</p>
-          <div class="button-row">
-            ${btn('Begin / pause', 'breath', '', true)}
-            ${btn('Finish & log', 'breath-log')}
-          </div>
-        </div>`
-      ) +
+      `<div class="dashboard-grid">
+        ${panel(
+          'Guided cadence',
+          `<div class="breath-area">
+            <div class="breath-orb" id="breathOrb"><span id="breathLabel">Ready</span></div>
+            <p class="muted">4-second inhale · 4-second exhale. Pause whenever comfortable.</p>
+            <div class="button-row">
+              ${btn('Begin / pause', 'breath', '', true)}
+              ${btn('Finish & log', 'breath-log')}
+            </div>
+          </div>`
+        )}
+        ${renderSoundscapePanel()}
+      </div>` +
       (store.getRecords(mod.id).length
         ? panel('Past sessions', listTable(mod, store.getRecords(mod.id), ['Session', 'Date', 'Minutes']))
         : '');
@@ -1314,10 +1319,11 @@ export function renderSectionView(mod: ModuleDef): string {
     body = bars + panel('Purchase price ledger', listTable(mod, store.getRecords(mod.id), ['Item', 'Date', 'Price', 'Store']));
   } else if (mod.kind === 'export') {
     body = panel(
-      'Data portability & backup',
-      `<p class="muted">Export formula-injection-safe CSV spreadsheets of your Capital records, or download a complete JSON backup of all four modes.</p>
+      'Data portability & bank import',
+      `<p class="muted">Import real bank statement CSVs directly into Money Flow, export formula-injection-safe Capital CSVs, or download a complete JSON backup of all four modes.</p>
       <div class="button-row">
-        ${btn('Export Capital CSV', 'export-csv', '', true)}
+        ${btn('Import Bank CSV', 'import-bank-csv', '', true)}
+        ${btn('Export Capital CSV', 'export-csv')}
         ${btn('Export Full JSON Backup', 'export-json')}
       </div>
       <form id="importForm" class="form">

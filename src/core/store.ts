@@ -53,12 +53,12 @@ export function createDefaultDB(includeDemo = true): VantageDB {
     chats: {},
     challenge: includeDemo
       ? {
-          target: 'Ship a standout hackathon portfolio',
+          target: 'Ship a calm, high-craft personal system',
           days: 30,
           start: today(),
-          why: 'Build high-craft local-first software that demonstrates real engineering depth.',
+          why: 'Build sustainable daily clarity across deep work, health, and financial independence.',
           milestones:
-            'Week 1: Modularize core engine & IndexedDB storage\nWeek 2: Ship AES-256 Vault & BYOK AI Handler\nWeek 3: Achieve full test coverage & live PWA release\nWeek 4: Polish docs & publish demo',
+            'Week 1: Establish morning command baseline & daily non-negotiables\nWeek 2: Audit cashflow, budgets & recurring subscriptions\nWeek 3: Log 20+ hours of uninterrupted focus blocks\nWeek 4: Review evidence, export debrief & lock in key habits',
         }
       : null,
     emergency: { expenses: 1850, months: 6, current: 9400 },

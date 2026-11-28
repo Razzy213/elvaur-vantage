@@ -1,8 +1,10 @@
 import type { ModeId } from '../types';
 import { MODES, MODE_ORDER } from '../data/modes';
 import { MODULE_LIST } from '../data/modules';
+import { parseQuickCapture, type ParsedQuickCapture } from '../core/quickCapture';
+import { soundscapes } from '../core/soundscapes';
 import { store } from '../core/store';
-import { esc } from '../core/utils';
+import { esc, today } from '../core/utils';
 import { getDisplayTitle, sectionIcon } from './helpers';
 
 export interface PaletteItem {
@@ -11,6 +13,8 @@ export interface PaletteItem {
   title: string;
   sub: string;
   keywords: string;
+  badge?: string;
+  highlight?: boolean;
   run: () => void;
 }
 
@@ -19,10 +23,13 @@ export interface PaletteActions {
   navigate: (id: string) => void;
   openRecord: (modId: string, rid?: string) => void;
   toggleTimer: () => void;
+  toggleSoundscape: () => void;
+  openCSVImport: () => void;
   openSettings: () => void;
   openQuickAdd: () => void;
   exportBackup: () => void;
   toggleVault: () => void;
+  commitCapture: (parsed: ParsedQuickCapture) => void;
 }
 
 let activeIdx = 0;
@@ -39,9 +46,25 @@ function buildAllItems(actions: PaletteActions): PaletteItem[] {
       group: 'Commands',
       icon: '＋',
       title: 'Quick add entry',
-      sub: `Create a new item in ${MODES[store.mode].name}`,
-      keywords: 'new create add entry',
+      sub: `Open form picker in ${MODES[store.mode].name} — or type "spent 18.50 food groceries"`,
+      keywords: 'new create add entry capture',
       run: () => actions.openQuickAdd(),
+    },
+    {
+      group: 'Commands',
+      icon: '⇄',
+      title: 'Import Bank CSV Statement',
+      sub: 'Auto-detect columns, categorize merchants & deduplicate into Capital',
+      keywords: 'csv bank import statement n26 revolut sparkasse finance transactions',
+      run: () => actions.openCSVImport(),
+    },
+    {
+      group: 'Commands',
+      icon: '♪',
+      title: soundscapes.playing ? 'Stop Ambient Soundscape' : 'Play Procedural Ambient Soundscape',
+      sub: 'Web Audio API synthesizer (Brown Noise / Soft Rain / Warm Drone / Alpha)',
+      keywords: 'audio sound soundscape noise rain focus drone binaural music',
+      run: () => actions.toggleSoundscape(),
     },
     {
       group: 'Commands',
@@ -140,7 +163,8 @@ function renderPaletteList(): void {
   if (!listEl) return;
 
   if (!filteredItems.length) {
-    listEl.innerHTML = '<div class="quiet-empty" style="text-align:center">No matching commands, modules, or records.</div>';
+    listEl.innerHTML =
+      '<div class="quiet-empty" style="text-align:center">No matching commands. Try natural-language capture: <code>spent 18.50 food groceries</code> or <code>task call dentist tomorrow high</code>.</div>';
     return;
   }
 
@@ -151,16 +175,17 @@ function renderPaletteList(): void {
       html += `<div class="palette-group">${esc(item.group)}</div>`;
       lastGroup = item.group;
     }
-    html += `<button type="button" class="palette-item ${i === activeIdx ? 'active' : ''}" role="option" aria-selected="${
-      i === activeIdx
-    }" data-palette-idx="${i}">
+    html += `<button type="button" class="palette-item ${i === activeIdx ? 'active' : ''} ${
+      item.highlight ? 'palette-capture' : ''
+    }" role="option" aria-selected="${i === activeIdx}" data-palette-idx="${i}">
       <div class="palette-item-main">
         <span class="palette-item-icon">${item.icon}</span>
-        <div>
+        <div style="min-width:0">
           <div class="palette-item-title">${esc(item.title)}</div>
           <div class="palette-item-sub">${esc(item.sub)}</div>
         </div>
       </div>
+      ${item.badge ? `<span class="badge">${esc(item.badge)}</span>` : ''}
     </button>`;
   });
   listEl.innerHTML = html;
@@ -184,6 +209,7 @@ export function openPalette(actions: PaletteActions): void {
   palette.hidden = false;
   backdrop.hidden = false;
   input.value = '';
+  input.placeholder = 'Search, or type: "spent 18.50 food groceries" · "task ship roadmap high tomorrow" · "sleep 7.5"';
   activeIdx = 0;
 
   const all = buildAllItems(actions);
@@ -209,15 +235,35 @@ export function initPaletteListeners(actions: PaletteActions): void {
 
   input?.addEventListener('input', () => {
     if (!currentActions) return;
-    const q = input.value.toLowerCase().trim();
+    const raw = input.value.trim();
+    const q = raw.toLowerCase();
     const all = buildAllItems(currentActions);
-    filteredItems = q
+
+    const parsed = parseQuickCapture(raw, today(), store.mode);
+    const captureItem: PaletteItem[] = parsed
+      ? [
+          {
+            group: 'Instant Natural-Language Capture',
+            icon: '⚡',
+            title: parsed.title,
+            sub: parsed.summary,
+            badge: `${parsed.badge} ↵`,
+            keywords: raw,
+            highlight: true,
+            run: () => currentActions?.commitCapture(parsed),
+          },
+        ]
+      : [];
+
+    const matched = q
       ? all
           .filter((item) =>
             `${item.title} ${item.sub} ${item.keywords}`.toLowerCase().includes(q)
           )
-          .slice(0, 30)
+          .slice(0, 26)
       : all.slice(0, 24);
+
+    filteredItems = [...captureItem, ...matched];
     activeIdx = 0;
     renderPaletteList();
   });

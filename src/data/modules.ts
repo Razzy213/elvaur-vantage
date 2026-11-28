@@ -47,8 +47,8 @@ const SPECS: ModuleSpec[] = [
     desc: 'Choose the next useful action and keep execution focused.',
     fields: 'Task|Priority~select~High;Medium;Low|Due~date|Notes~textarea',
     seeds: () => [
-      { values: { Task: 'Ship v4 architecture & benchmark bundle size', Priority: 'High', Due: today(), Notes: 'Verify lazy chunk for world atlas and run Vitest suite.' } },
-      { values: { Task: 'Prepare hackathon demo walkthrough', Priority: 'High', Due: today(), Notes: 'Highlight AES-256 Vault, Travel Atlas, and ⌘K Command Palette.' } },
+      { values: { Task: 'Finalize quarterly architecture & roadmap', Priority: 'High', Due: today(), Notes: 'Review open milestones, bundle performance, and next sprint goals.' } },
+      { values: { Task: 'Organize encrypted vault & monthly receipts', Priority: 'High', Due: today(), Notes: 'Import bank CSV statement and verify category budgets.' } },
       { values: { Task: 'Review quarterly budget allocations', Priority: 'Medium', Due: dateShift(1) } },
       { values: { Task: 'Clear desk and reset tomorrow’s workspace', Priority: 'Low', Due: today() }, done: true, completedAt: today() },
     ],
@@ -63,7 +63,7 @@ const SPECS: ModuleSpec[] = [
     desc: 'Events, appointments, and reminders in one schedule with native browser alerts.',
     fields: 'Event|Date~date|Time~time|Type~select~Appointment;Event;Reminder|Remind minutes before~number|Notes~textarea',
     seeds: () => [
-      { values: { Event: 'Architecture & pitch review', Date: today(), Time: '16:00', Type: 'Appointment', 'Remind minutes before': 15, Notes: 'Walk through all four modes live.' } },
+      { values: { Event: 'Quarterly architecture review', Date: today(), Time: '16:00', Type: 'Appointment', 'Remind minutes before': 15, Notes: 'Review priorities and weekly pacing.' } },
       { values: { Event: 'Evening decompression walk', Date: today(), Time: '18:30', Type: 'Reminder', 'Remind minutes before': 10 } },
       { values: { Event: 'Weekly planning session', Date: dateShift(2), Time: '10:00', Type: 'Event', 'Remind minutes before': 30 } },
     ],

@@ -32,7 +32,7 @@ describe('The Handler · Local Intelligence Engine', () => {
     const db = createDefaultDB(true);
     db.mode = 'ghost';
     const reply = buildLocalHandlerReply('I feel tired, give me a minimum day', db);
-    expect(reply).toContain('Ship a standout hackathon portfolio');
+    expect(reply).toContain('Ship a calm, high-craft personal system');
     expect(reply).toContain('5 minutes');
   });
 });

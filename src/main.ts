@@ -15,9 +15,12 @@ import {
 } from './core/analytics';
 import { askHandler } from './core/handler';
 import { playHarmonicChime, sendBrowserNotification } from './core/notifications';
+import type { ParsedQuickCapture } from './core/quickCapture';
+import { soundscapes } from './core/soundscapes';
 import { store } from './core/store';
 import { dateShift, downloadFile, today, uid } from './core/utils';
 import { closePalette, initPaletteListeners, isPaletteOpen, openPalette } from './ui/commandPalette';
+import { openBankCSVImportDrawer } from './ui/csvImportDrawer';
 import { challengeDayText, formatTimerDigits, renderClearanceView, renderDashboard } from './ui/dashboard';
 import {
   closeDrawer,
@@ -37,6 +40,7 @@ import {
 import { btn } from './ui/helpers';
 import { renderNav, updateClock } from './ui/nav';
 import { hydrateRenderedBlobs, renderSectionView, sectionUI } from './ui/sections';
+import { bindSoundscapeWidget, handleSoundscapeAction } from './ui/soundscapeWidget';
 import { showToast } from './ui/toast';
 import { bindRecoveryMap, handleMapAction } from './ui/worldMap';
 
@@ -142,15 +146,36 @@ function toggleVaultQuick(): void {
   }
 }
 
+function commitQuickCapture(parsed: ParsedQuickCapture): void {
+  const list = store.getRecords(parsed.moduleId);
+  list.unshift({
+    id: uid(),
+    values: { ...parsed.values },
+    done: false,
+    created: today(),
+  });
+  store.earnXP(`capture-${parsed.moduleId}-${Date.now()}`, 30);
+  store.persist();
+  render();
+  showToast(`⚡ ${parsed.title} (${parsed.badge})`);
+}
+
 const paletteActions = {
   switchMode: activateMode,
   navigate,
   openRecord: openRecordEditor,
   toggleTimer: toggleFocusTimer,
+  toggleSoundscape: () => {
+    const playing = soundscapes.toggle();
+    render();
+    showToast(playing ? `♪ Ambient soundscape active (${soundscapes.preset})` : 'Ambient soundscape stopped');
+  },
+  openCSVImport: () => openBankCSVImportDrawer(render),
   openSettings: () => openSettingsDrawer(render),
   openQuickAdd: openQuickAddDrawer,
   exportBackup: exportBackupJSON,
   toggleVault: toggleVaultQuick,
+  commitCapture: commitQuickCapture,
 };
 
 async function handleAIQuery(message: string): Promise<void> {
@@ -410,6 +435,7 @@ export function render(): void {
         <kbd>⌘ K</kbd>
       </button>
       <div class="utility-actions">
+        ${soundscapes.playing ? btn('♪ Stop audio', 'sound-stop') : ''}
         ${store.vaultEnabled ? btn(store.vaultUnlocked ? '🔓 Vault' : '🔒 Vault', 'vault-toggle') : ''}
         ${btn('⚙ Settings', 'settings')}
         ${btn('+ Quick add', 'quick', '', true)}
@@ -426,6 +452,7 @@ export function render(): void {
   `;
 
   bindDynamicForms();
+  bindSoundscapeWidget();
   bindRecoveryMap({
     onPinEdit: openMapPinEditor,
     onRerender: render,
@@ -451,7 +478,14 @@ function handleActionClick(e: MouseEvent): void {
     return;
   }
 
+  if (handleSoundscapeAction(action, el, render)) {
+    return;
+  }
+
   switch (action) {
+    case 'import-bank-csv':
+      openBankCSVImportDrawer(render);
+      break;
     case 'open-palette':
       openPalette(paletteActions);
       break;
