@@ -1,3 +1,19 @@
+@font-face {
+  font-family: 'Author';
+  src: url('../assets/fonts/Author-Variable.woff2') format('woff2');
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Author';
+  src: url('../assets/fonts/Author-VariableItalic.woff2') format('woff2');
+  font-weight: 200 700;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
   --bg: #0e0e16;
   --bg-2: #111019;
@@ -17,8 +33,8 @@
   --line: rgba(237, 230, 216, 0.1);
   --line-strong: rgba(176, 139, 78, 0.36);
   --shadow: 0 28px 80px rgba(0, 0, 0, 0.36);
-  --display: Georgia, "Times New Roman", serif;
-  --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: 'Author', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sans: 'Author', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 body[data-mode="recovery"] {
@@ -86,8 +102,13 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
-  font-size: 14px;
-  letter-spacing: 0.01em;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.005em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   transition: background 0.45s ease, color 0.3s ease;
 }
 

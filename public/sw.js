@@ -1,4 +1,4 @@
-const CACHE_NAME = 'elvaur-vantage-v4';
+const CACHE_NAME = 'elvaur-vantage-v4.1';
 const APP_SHELL = ['./', './index.html', './icon.svg', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
